@@ -110,3 +110,23 @@
             let stars = []; for (let i = 0; i < 150; i++) stars.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2, d: Math.random() * 150, color: i % 2 === 0 ? '#ffb3c6' : '#ffffff' });
             function draw() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < stars.length; i++) { 
+    let s = stars[i]; 
+    ctx.beginPath(); 
+    ctx.fillStyle = s.color; 
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2, true); 
+    ctx.fill(); 
+    s.y += Math.sin(s.d) * 0.4; 
+    s.x += Math.cos(s.d) * 0.2; 
+    if (s.y > canvas.height) { 
+        s.y = 0; 
+        s.x = Math.random() * canvas.width; 
+    } 
+}
+requestAnimationFrame(draw);
+}
+draw();
+}
+</script>
+</body>
+</html>
