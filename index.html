@@ -7,19 +7,15 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background-color: #0b0b0b; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; overflow: hidden; position: relative; }
-        #entry-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: #f5eedc; z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s, visibility 0.8s; cursor: pointer; }
-        .bouquet-img { width: 80vw; max-width: 320px; height: auto; transform: scale(0.2); opacity: 0; animation: growBouquet 1.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-        .entry-hint { margin-top: 2rem; color: #4a2834; font-size: 1.1rem; font-weight: bold; opacity: 0; animation: fadeInText 1s ease forwards 1.5s; }
-        @keyframes growBouquet { 0% { transform: scale(0.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-        @keyframes fadeInText { to { opacity: 0.7; } }
         .petal, .heart { position: absolute; background-color: #ffb3c6; opacity: 0.7; pointer-events: none; }
         .petal { border-radius: 150% 0 150% 150%; animation: fall linear infinite; }
         .heart { background-color: #ff477e; width: 10px; height: 10px; transform: rotate(-45deg); animation: floatUp linear infinite; }
         .heart::before, .heart::after { content: ""; width: 10px; height: 10px; background-color: #ff477e; border-radius: 50%; position: absolute; }
-        .heart::before { top: -5px; left: 0; } .heart::after { top: 0; left: 5px; }
+        .heart::before { top: -5px; left: 0; }
+        .heart::after { top: 0; left: 5px; }
         @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
         @keyframes floatUp { 0% { transform: translateY(105vh) rotate(-45deg); opacity: 0.8; } 100% { transform: translateY(-10vh) rotate(-45deg); opacity: 0; } }
-        .card { background: linear-gradient(135deg, #ffe3ec 0%, #ffb3c6 100%); width: 100%; max-width: 400px; padding: 2.5rem 2rem; border-radius: 24px; text-align: center; min-height: 480px; display: flex; flex-direction: column; justify-content: space-between; z-index: 10; box-shadow: 0 15px 35px rgba(255, 75, 130, 0.25); transition: opacity 0.5s; }
+        .card { background: linear-gradient(135deg, #ffe3ec 0%, #ffb3c6 100%); width: 100%; max-width: 400px; padding: 2.5rem 2rem; border-radius: 24px; text-align: center; min-height: 450px; display: flex; flex-direction: column; justify-content: space-between; z-index: 10; box-shadow: 0 15px 35px rgba(255, 75, 130, 0.25); }
         .page { display: none; text-align: left; color: #4a2834; font-size: 1.05rem; line-height: 1.7; }
         .page.active { display: block; }
         .qr-container, .video-container { width: 150px; height: 150px; margin: 0 auto 1.5rem auto; background: white; padding: 8px; border-radius: 18px; display: flex; justify-content: center; align-items: center; }
@@ -27,34 +23,18 @@
         img, video { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
         .video-container video { object-fit: cover; }
         .btn-container { display: flex; gap: 10px; margin-top: 1.5rem; }
-        .btn { background-color: #ff477e; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; flex: 1; font-size: 1rem; }
+        .btn { background-color: #ff477e; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; flex: 1; }
         .btn:disabled { background-color: #cca3b0; }
         h1 { font-size: 1.8rem; text-align: center; margin-bottom: 1rem; color: #4a2834; }
-        #universe-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at center, #1b0d2b 0%, #05020a 100%); z-index: 90; display: none; opacity: 0; transition: opacity 1.5s ease-in-out; justify-content: center; align-items: center; flex-direction: column; }
-        #universe-text { color: #ffffff; font-family: monospace; font-size: 1.8rem; text-align: center; font-weight: bold; padding: 20px; text-shadow: 0 0 10px #ff477e, 0 0 30px #ffb3c6; letter-spacing: 4px; line-height: 1.8; }
     </style>
 </head>
 <body>
-    <div id="entry-overlay" onclick="enterSite()">
-        <svg class="bouquet-img" viewBox="0 0 100 100" xmlns="http://w3.org">
-            <path d="M35,60 C25,45 35,30 50,45 C65,30 75,45 65,60 Z" fill="#ff477e"/>
-            <path d="M45,55 C35,40 45,25 55,40 C65,25 75,40 65,55 Z" fill="#ffb3c6"/>
-            <path d="M25,50 C15,35 25,20 40,35 C55,20 65,35 55,50 Z" fill="#ff7096"/>
-            <path d="M45,60 L50,90 M55,60 L50,90 M40,62 L50,90 M60,62 L50,90" stroke="#70e000" stroke-width="2"/>
-            <path d="M44,70 C47,72 53,72 56,70 L50,65 Z" fill="#ff0a54"/>
-        </svg>
-        <div class="entry-hint">Tap to Open Note 🌹</div>
-    </div>
-    <div id="universe-screen">
-        <div id="universe-text">AYIRA,<br>YOU ARE MY UNIVERSE ✨💫</div>
-        <canvas id="stars" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
-    </div>
-    <div class="card" id="main-card">
+    <div class="card">
         <div>
             <div id="p1" class="page active">
                 <h1>For Ayira ❤️</h1>
                 <div class="qr-container"><img src="heart-qr.png" alt="QR Code"></div>
-                <p style="text-align: center; font-weight: 500;">Scan this heart code to always find your way back to my note.</p>
+                <p style="text-align: center;">Scan this code to always find your way back to my note.</p>
             </div>
             <div id="p2" class="page">
                 <p>I just wanted to tell you something... you really are special in a way that's hard to explain.</p>
@@ -64,21 +44,14 @@
                 <div class="video-container">
                     <video src="her-video.mp4" autoplay loop muted playsinline></video>
                 </div>
-                <p style="text-align: center; font-weight: 500;">Just a reminder of how stunning you are inside and out.</p>
+                <p style="text-align: center;">Just a reminder of how stunning you are inside and out.</p>
             </div>
             <div id="p4" class="page">
-                <p>Every little moment with you has a way of becoming my absolute favorite memory. You bring a warmth into my life that I didn't know I was missing, and just being around you makes the entire world feel lighter.</p>
+                <p>Every little moment with you has a way of becoming my absolute favorite memory. You bring a warmth into my life that I didn't know I was missing.</p>
             </div>
             <div id="p5" class="page">
-                <p>No matter where life takes us or how busy days get, I want you to remember that you are my anchor. You are my calm space, my happiest thought, and the sweetest part of every single day.</p>
-            </div>
-            <div id="p6" class="page">
-                <p>Thank you for being you, for brightening up my darkest days, and for putting a genuine smile on my face. I appreciate you more than words can ever say. You mean the absolute world to me.</p>
-            </div>
-            <div id="p7" class="page" style="text-align:center;">
-                <h1 style="margin-top:2rem; font-size: 2rem;">One Last Thing...</h1>
-                <p style="margin-top: 1.5rem; font-weight:500;">I wanted to show you exactly how much space you take up in my heart.</p>
-                <p style="margin-top: 1rem; font-style:italic; font-size:0.95rem; color:#6b3c4c;">Tap the button below.</p>
+                <h1 style="margin-bottom: 1rem;">Thank you, Ayira</h1>
+                <p>For brightening up my darkest days, and for putting a genuine smile on my face every single time you're around. You mean the world to me. ❤️</p>
             </div>
         </div>
         <div class="btn-container">
@@ -87,46 +60,26 @@
         </div>
     </div>
     <script>
-        let cur = 1, total = 7;
-        function enterSite() { document.getElementById('entry-overlay').style.opacity = '0'; setTimeout(() => { document.getElementById('entry-overlay').style.visibility = 'hidden'; }, 800); }
+        let cur = 1, total = 5;
         function nav(dir) {
-            if (cur === total && dir === 1) { triggerCosmicSurprise(); return; }
-            document.getElementById(`p${cur}`).classList.remove('active'); cur += dir; document.getElementById(`p${cur}`).classList.add('active');
+            document.getElementById(`p${cur}`).classList.remove('active');
+            cur += dir;
+            document.getElementById(`p${cur}`).classList.add('active');
             document.getElementById('prev').disabled = (cur === 1);
-            document.getElementById('next').innerText = (cur === total) ? "Reveal Surprise ✨" : "Next";
-        }
-        function triggerCosmicSurprise() {
-            document.getElementById('main-card').style.opacity = '0'; setTimeout(() => { document.getElementById('main-card').style.display = 'none'; }, 500);
-            document.getElementById('universe-screen').style.display = 'flex'; setTimeout(() => { document.getElementById('universe-screen').style.opacity = '1'; startStars(); }, 100);
+            document.getElementById('next').innerText = (cur === total) ? "Finish" : "Next";
+            document.getElementById('next').disabled = (cur === total);
         }
         setInterval(() => {
-            let p = document.createElement('div'); p.classList.add('petal'); p.style.left = Math.random() * 100 + 'vw'; p.style.width = p.style.height = Math.random() * 10 + 10 + 'px'; p.style.animationDuration = Math.random() * 3 + 3 + 's'; document.body.appendChild(p); setTimeout(() => p.remove(), 6000);
+            let p = document.createElement('div'); p.classList.add('petal');
+            p.style.left = Math.random() * 100 + 'vw'; p.style.width = p.style.height = Math.random() * 10 + 10 + 'px';
+            p.style.animationDuration = Math.random() * 3 + 3 + 's'; document.body.appendChild(p);
+            setTimeout(() => p.remove(), 6000);
         }, 400);
         setInterval(() => {
-            let h = document.createElement('div'); h.classList.add('heart'); h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = Math.random() * 3 + 4 + 's'; document.body.appendChild(h); setTimeout(() => h.remove(), 7000);
+            let h = document.createElement('div'); h.classList.add('heart');
+            h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(h); setTimeout(() => h.remove(), 7000);
         }, 600);
-        function startStars() {
-            const canvas = document.getElementById('stars'); const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-            let stars = []; for (let i = 0; i < 150; i++) stars.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2, d: Math.random() * 150, color: i % 2 === 0 ? '#ffb3c6' : '#ffffff' });
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < stars.length; i++) { 
-    let s = stars[i]; 
-    ctx.beginPath(); 
-    ctx.fillStyle = s.color; 
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2, true); 
-    ctx.fill(); 
-    s.y += Math.sin(s.d) * 0.4; 
-    s.x += Math.cos(s.d) * 0.2; 
-    if (s.y > canvas.height) { 
-        s.y = 0; 
-        s.x = Math.random() * canvas.width; 
-    } 
-}
-requestAnimationFrame(draw);
-}
-draw();
-}
-</script>
+    </script>
 </body>
 </html>
