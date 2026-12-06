@@ -24,17 +24,38 @@
             align-items: center;
             min-height: 100vh;
             padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Falling Flower Petals Animation */
+        .petal {
+            position: absolute;
+            background-color: #ffb3c6;
+            border-radius: 150% 0 150% 150%;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: fadeOut linear infinite;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
         }
 
         .title {
             font-family: 'Dancing Script', cursive;
             color: #ffffff;
             font-size: 2.5rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             text-align: center;
-            opacity: 0;
-            transform: translateY(-20px);
-            animation: fadeInDown 1.2s ease forwards;
+            z-index: 10;
         }
 
         .card {
@@ -45,17 +66,19 @@
             border-radius: 24px;
             box-shadow: 0 15px 35px rgba(255, 75, 130, 0.25);
             text-align: center;
-            opacity: 0;
-            transform: scale(0.95);
-            animation: scaleUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.4s forwards;
+            min-height: 460px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 10;
         }
 
         .qr-container {
-            width: 160px;
-            height: 160px;
-            margin: 0 auto 2rem auto;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1.5rem auto;
             background: #ffffff;
-            padding: 10px;
+            padding: 8px;
             border-radius: 18px;
             box-shadow: 0 8px 20px rgba(255, 75, 130, 0.15);
             display: flex;
@@ -69,50 +92,157 @@
             object-fit: contain;
         }
 
+        .photo-container {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 1.5rem;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 75, 130, 0.15);
+            background: #f0f0f0;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .message-content {
             color: #4a2834;
             font-size: 1.05rem;
             line-height: 1.7;
             text-align: left;
+            flex-grow: 1;
         }
 
-        .message-content p {
-            margin-bottom: 1.2rem;
-            opacity: 0;
-            transform: translateY(10px);
-            animation: fadeInUp 0.8s ease forwards;
+        .page {
+            display: none;
         }
 
-        .p1 { animation-delay: 1.2s; }
-        .p2 { animation-delay: 2.5s; }
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
 
-        @keyframes fadeInDown {
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: #ff477e;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #e03a6c;
+        }
+
+        .btn:disabled {
+            background-color: #cca3b0;
+            cursor: not-allowed;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes scaleUp {
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        @keyframes fadeInUp {
-            to { opacity: 0.9; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
-    <h1 class="title">A little note for you</h1>
+    <!-- CHANGE HER NAME HERE -->
+    <h1 class="title">For My Beautiful WIFE Ayira ❤️</h1>
 
     <div class="card">
-        <div class="qr-container">
-            <img src="heart-qr.png" alt="Heart QR Code">
-        </div>
-        
         <div class="message-content">
-            <p class="p1">I just wanted to tell you something... you really are special in a way that's hard to explain.</p>
-            <p class="p2">There's a softness in the way you talk, a sweetness in the way you smile, and something genuine about you that just feels good.</p>
+            
+            <!-- Slide 1: The Heart QR Code -->
+            <div id="page1" class="page active">
+                <div class="qr-container">
+                    <img src="heart-qr.png" alt="Heart QR Code">
+                </div>
+                <p style="text-align: center; font-weight: 500;">Scan this heart code to always find your way back to my note.</p>
+            </div>
+
+            <!-- Slide 2: Romantic Note -->
+            <div id="page2" class="page">
+                <p>I just wanted to tell you something... you really are special in a way that's hard to explain.</p>
+                <p>There's a softness in the way you talk, a sweetness in the way you smile, and something genuine about you that just feels good.</p>
+            </div>
+
+            <!-- Slide 3: A Picture of Her -->
+            <div id="page3" class="page">
+                <div class="photo-container">
+                    <img src="her-photo.jpg" alt="The most beautiful girl">
+                </div>
+                <p style="text-align: center; font-weight: 500;">Just a reminder of how stunning you are inside and out.</p>
+            </div>
+
+            <!-- Slide 4: NEW Lovely Paragraph -->
+            <div id="page4" class="page">
+                <p>Every little moment with you has a way of becoming my absolute favorite memory. You bring a warmth into my life that I didn't know I was missing, and just being around you makes the entire world feel a bit brighter and lighter.</p>
+                <p style="margin-top: 0.8rem;">You are my calm space, my happiest thought, and the sweetest part of every single day.</p>
+            </div>
+
+            <!-- Slide 5: Final Message -->
+            <div id="page5" class="page">
+                <p style="font-size: 1.2rem; font-weight: 600; text-align: center; margin-bottom: 1rem;">Thank you for being you,</p>
+                <p>For brightening up my darkest days, and for putting a genuine smile on my face every single time you're around. I appreciate you more than words can say. You mean the world to me. ❤️</p>
+            </div>
+
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn" onclick="changePage(-1)" disabled>Back</button>
+            <button class="btn" id="nextBtn" onclick="changePage(1)">Next</button>
         </div>
     </div>
 
+    <script>
+        let currentPage = 1;
+        const totalPages = 5; // Updated to 5 slides
+
+        function changePage(direction) {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            currentPage += direction;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            
+            document.getElementById('prevBtn').disabled = (currentPage === 1);
+            if (currentPage === totalPages) {
+                document.getElementById('nextBtn').innerText = "Finish";
+                document.getElementById('nextBtn').disabled = true;
+            } else {
+                document.getElementById('nextBtn').innerText = "Next";
+                document.getElementById('nextBtn').disabled = false;
+            }
+        }
+
+        // Flower Petals Generator
+        function createPetals() {
+            const body = document.querySelector('body');
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.width = Math.random() * 10 + 10 + 'px';
+                petal.style.height = Math.random() * 10 + 10 + 'px';
+                petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+                body.appendChild(petal);
+                setTimeout(() => { petal.remove(); }, 5000);
+            }, 300);
+        }
+        createPetals();
+    </script>
 </body>
 </html>
