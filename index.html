@@ -3,246 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Little Note For You</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    
+    <title>For My Wife Ayira</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: #0b0b0b;
-            font-family: 'Inter', sans-serif;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        /* Falling Flower Petals Animation */
-        .petal {
-            position: absolute;
-            background-color: #ffb3c6;
-            border-radius: 150% 0 150% 150%;
-            opacity: 0.7;
-            pointer-events: none;
-            animation: fadeOut linear infinite;
-        }
-
-        @keyframes fadeOut {
-            0% {
-                transform: translateY(-10vh) translateX(0) rotate(0deg);
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(105vh) translateX(100px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .title {
-            font-family: 'Dancing Script', cursive;
-            color: #ffffff;
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            text-align: center;
-            z-index: 10;
-        }
-
-        .card {
-            background: linear-gradient(135deg, #ffe3ec 0%, #ffb3c6 100%);
-            width: 100%;
-            max-width: 400px;
-            padding: 2.5rem 2rem;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(255, 75, 130, 0.25);
-            text-align: center;
-            min-height: 460px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            z-index: 10;
-        }
-
-        .qr-container {
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 1.5rem auto;
-            background: #ffffff;
-            padding: 8px;
-            border-radius: 18px;
-            box-shadow: 0 8px 20px rgba(255, 75, 130, 0.15);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .qr-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .photo-container {
-            width: 100%;
-            height: 200px;
-            margin-bottom: 1.5rem;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(255, 75, 130, 0.15);
-            background: #f0f0f0;
-        }
-
-        .photo-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .message-content {
-            color: #4a2834;
-            font-size: 1.05rem;
-            line-height: 1.7;
-            text-align: left;
-            flex-grow: 1;
-        }
-
-        .page {
-            display: none;
-        }
-
-        .page.active {
-            display: block;
-            animation: fadeIn 0.5s ease-in-out forwards;
-        }
-
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 1.5rem;
-            gap: 10px;
-        }
-
-        .btn {
-            background-color: #ff477e;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            flex: 1;
-            transition: background 0.2s;
-        }
-
-        .btn:hover {
-            background-color: #e03a6c;
-        }
-
-        .btn:disabled {
-            background-color: #cca3b0;
-            cursor: not-allowed;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #0b0b0b; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; overflow: hidden; position: relative; }
+        .petal, .heart { position: absolute; background-color: #ffb3c6; opacity: 0.7; pointer-events: none; }
+        .petal { border-radius: 150% 0 150% 150%; animation: fall linear infinite; }
+        .heart { background-color: #ff477e; width: 10px; height: 10px; transform: rotate(-45deg); animation: floatUp linear infinite; }
+        .heart::before, .heart::after { content: ""; width: 10px; height: 10px; background-color: #ff477e; border-radius: 50%; position: absolute; }
+        .heart::before { top: -5px; left: 0; }
+        .heart::after { top: 0; left: 5px; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
+        @keyframes floatUp { 0% { transform: translateY(105vh) rotate(-45deg); opacity: 0.8; } 100% { transform: translateY(-10vh) rotate(-45deg); opacity: 0; } }
+        .card { background: linear-gradient(135deg, #ffe3ec 0%, #ffb3c6 100%); width: 100%; max-width: 400px; padding: 2.5rem 2rem; border-radius: 24px; text-align: center; min-height: 450px; display: flex; flex-direction: column; justify-content: space-between; z-index: 10; box-shadow: 0 15px 35px rgba(255, 75, 130, 0.25); }
+        .page { display: none; text-align: left; color: #4a2834; font-size: 1.05rem; line-height: 1.7; }
+        .page.active { display: block; }
+        .qr-container, .video-container { width: 150px; height: 150px; margin: 0 auto 1.5rem auto; background: white; padding: 8px; border-radius: 18px; display: flex; justify-content: center; align-items: center; }
+        .video-container { width: 100%; height: 200px; background: transparent; }
+        img, video { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+        .video-container video { object-fit: cover; }
+        .btn-container { display: flex; gap: 10px; margin-top: 1.5rem; }
+        .btn { background-color: #ff477e; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; flex: 1; }
+        .btn:disabled { background-color: #cca3b0; }
+        h1 { font-size: 1.8rem; text-align: center; margin-bottom: 1rem; color: #4a2834; }
     </style>
 </head>
 <body>
-
-    <!-- CHANGE HER NAME HERE -->
-    <h1 class="title">For My Beautiful WIFE Ayira ❤️</h1>
-
     <div class="card">
-        <div class="message-content">
-            
-            <!-- Slide 1: The Heart QR Code -->
-            <div id="page1" class="page active">
-                <div class="qr-container">
-                    <img src="heart-qr.png" alt="Heart QR Code">
-                </div>
-                <p style="text-align: center; font-weight: 500;">Scan this heart code to always find your way back to my note.</p>
+        <div>
+            <div id="p1" class="page active">
+                <h1>For Ayira ❤️</h1>
+                <div class="qr-container"><img src="heart-qr.png" alt="QR Code"></div>
+                <p style="text-align: center;">Scan this code to always find your way back to my note.</p>
             </div>
-
-            <!-- Slide 2: Romantic Note -->
-            <div id="page2" class="page">
+            <div id="p2" class="page">
                 <p>I just wanted to tell you something... you really are special in a way that's hard to explain.</p>
-                <p>There's a softness in the way you talk, a sweetness in the way you smile, and something genuine about you that just feels good.</p>
+                <p style="margin-top: 1rem;">There's a softness in the way you talk, a sweetness in the way you smile, and something genuine about you that just feels good.</p>
             </div>
-
-            <!-- Slide 3: A Picture of Her -->
-            <div id="page3" class="page">
-                <div class="photo-container">
-                    <img src="her-photo.jpg" alt="The most beautiful girl">
+            <div id="p3" class="page">
+                <div class="video-container">
+                    <video src="her-video.mp4" autoplay loop muted playsinline></video>
                 </div>
-                <p style="text-align: center; font-weight: 500;">Just a reminder of how stunning you are inside and out.</p>
+                <p style="text-align: center;">Just a reminder of how stunning you are inside and out.</p>
             </div>
-
-            <!-- Slide 4: NEW Lovely Paragraph -->
-            <div id="page4" class="page">
-                <p>Every little moment with you has a way of becoming my absolute favorite memory. You bring a warmth into my life that I didn't know I was missing, and just being around you makes the entire world feel a bit brighter and lighter.</p>
-                <p style="margin-top: 0.8rem;">You are my calm space, my happiest thought, and the sweetest part of every single day.</p>
+            <div id="p4" class="page">
+                <p>Every little moment with you has a way of becoming my absolute favorite memory. You bring a warmth into my life that I didn't know I was missing.</p>
             </div>
-
-            <!-- Slide 5: Final Message -->
-            <div id="page5" class="page">
-                <p style="font-size: 1.2rem; font-weight: 600; text-align: center; margin-bottom: 1rem;">Thank you for being you,</p>
-                <p>For brightening up my darkest days, and for putting a genuine smile on my face every single time you're around. I appreciate you more than words can say. You mean the world to me. ❤️</p>
+            <div id="p5" class="page">
+                <h1 style="margin-bottom: 1rem;">Thank you, Ayira</h1>
+                <p>For brightening up my darkest days, and for putting a genuine smile on my face every single time you're around. You mean the world to me. ❤️</p>
             </div>
-
         </div>
-
-        <div class="nav-buttons">
-            <button class="btn" id="prevBtn" onclick="changePage(-1)" disabled>Back</button>
-            <button class="btn" id="nextBtn" onclick="changePage(1)">Next</button>
+        <div class="btn-container">
+            <button class="btn" id="prev" onclick="nav(-1)" disabled>Back</button>
+            <button class="btn" id="next" onclick="nav(1)">Next</button>
         </div>
     </div>
-
     <script>
-        let currentPage = 1;
-        const totalPages = 5; // Updated to 5 slides
-
-        function changePage(direction) {
-            document.getElementById(`page${currentPage}`).classList.remove('active');
-            currentPage += direction;
-            document.getElementById(`page${currentPage}`).classList.add('active');
-            
-            document.getElementById('prevBtn').disabled = (currentPage === 1);
-            if (currentPage === totalPages) {
-                document.getElementById('nextBtn').innerText = "Finish";
-                document.getElementById('nextBtn').disabled = true;
-            } else {
-                document.getElementById('nextBtn').innerText = "Next";
-                document.getElementById('nextBtn').disabled = false;
-            }
+        let cur = 1, total = 5;
+        function nav(dir) {
+            document.getElementById(`p${cur}`).classList.remove('active');
+            cur += dir;
+            document.getElementById(`p${cur}`).classList.add('active');
+            document.getElementById('prev').disabled = (cur === 1);
+            document.getElementById('next').innerText = (cur === total) ? "Finish" : "Next";
+            document.getElementById('next').disabled = (cur === total);
         }
-
-        // Flower Petals Generator
-        function createPetals() {
-            const body = document.querySelector('body');
-            setInterval(() => {
-                const petal = document.createElement('div');
-                petal.classList.add('petal');
-                petal.style.left = Math.random() * 100 + 'vw';
-                petal.style.width = Math.random() * 10 + 10 + 'px';
-                petal.style.height = Math.random() * 10 + 10 + 'px';
-                petal.style.animationDuration = Math.random() * 3 + 2 + 's';
-                body.appendChild(petal);
-                setTimeout(() => { petal.remove(); }, 5000);
-            }, 300);
-        }
-        createPetals();
+        setInterval(() => {
+            let p = document.createElement('div'); p.classList.add('petal');
+            p.style.left = Math.random() * 100 + 'vw'; p.style.width = p.style.height = Math.random() * 10 + 10 + 'px';
+            p.style.animationDuration = Math.random() * 3 + 3 + 's'; document.body.appendChild(p);
+            setTimeout(() => p.remove(), 6000);
+        }, 400);
+        setInterval(() => {
+            let h = document.createElement('div'); h.classList.add('heart');
+            h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(h); setTimeout(() => h.remove(), 7000);
+        }, 600);
     </script>
 </body>
 </html>
